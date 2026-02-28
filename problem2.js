@@ -1,11 +1,20 @@
 function runCallbacks(tasks, finalCallback){
     let results=[];
-    for(let task of tasks){
-        const res = task();
-        results.push(res);
+    let index = 0;
+    function next(err, result){
+        if(err){
+            return finalCallback(err);
+        }
+        if(result != undefined){
+            results.push(result);
+        }
+        if(index >= tasks.length){
+            return finalCallback(null,results);
+        }
+        const task = tasks[index++];
+        task(next);
     }
-    return finalCallback(null,results);
-
+    next();
 }
 const tasks = [
   (next) => setTimeout(() => next(null, "Task1"), 1000),
