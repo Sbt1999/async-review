@@ -7,17 +7,15 @@ function fakeReadFile(path, callback) {
     }
   }, 1000);
 }
-fakeReadFile("fie.txt",(err,data) => {
-    if(err) console.log(err);
-    console.log(data);
-})
 function readFilePromise(path){
     return new Promise((resolve, reject) => {
-        if(path === "file.txt"){
-            resolve("File Content");
-        }else{
-            reject("File not found");
-        }
+        fakeReadFile(path,(err,data) =>{
+            if(err){
+                reject(err);
+            }else{
+                resolve(data);
+            }
+        })
     })
 }
-readFilePromise("file.txt").then(result => console.log(result)).catch(err => console.log(err));
+readFilePromise("file.txt").then(data => data.toUpperCase()).then(upper => console.log(upper)).catch(err => console.log(err));
